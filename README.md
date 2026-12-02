@@ -46,8 +46,8 @@ Thirty days can show daily movement and a few weekly patterns. It cannot establi
 server.js                 startup, data loading, Express app, optional scheduler
 vercel.json               function file includes and static response headers
 src/
-  index.js                cleaned-data Express app exported for Vercel
-  app.js                  API, preview route, request validation
+  app.js                  cleaned-data Express app exported for Vercel
+  createApp.js            API, preview route, request validation
   cleanData.js            one-time startup cleaning and data-quality report
   dashboardUrl.js         digest link base URL selection
   digest.js               builds the daily digest
@@ -73,7 +73,7 @@ docs/
 
 ## What's in the brief
 
-- **Small API and page:** Express serves `/api/services`, `/api/usage`, and the dashboard page (`src/app.js`, `public/`).
+- **Small API and page:** Express serves `/api/services`, `/api/usage`, and the dashboard page (`src/createApp.js`, `public/`).
 - **Cleaning the input data:** `src/cleanData.js` cleans once at startup and returns cleaned rows with a `dataQuality` report.
 - **Numbers to act on:** the page summarizes requests, weighted error rate, cost, and each service's latest readings against its own baseline (`src/metrics.js`).
 - **Service and date filters:** filters affect summaries and trends. Health status stays as of the latest dataset date.
@@ -142,6 +142,8 @@ Run `vercel` for a preview deployment or `vercel --prod` for production. The hos
 ## Security note
 
 There is no authentication by design for this local take-home. The server binds to `127.0.0.1` by default, disables Express's version header, sets a `default-src 'self'` content security policy, and returns generic JSON for server errors. If this became a multi-team dashboard, the service parameter would need server-side authorization for every request. Otherwise, users could change it to access another team's service (an IDOR risk).
+
+The Vercel CSP stays at `default-src 'self'`. Accordion height animation updates `element.style.maxHeight` from JavaScript in `public/app.js`, so no inline-style exception is needed.
 
 ## One thing I'd change
 

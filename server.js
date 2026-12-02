@@ -1,4 +1,4 @@
-const app = require("./src");
+const app = require("./src/app");
 const { startDigestScheduler, nextCronRun, formatScheduledRun, isDigestSchedulerEnabled } = require("./src/digestScheduler");
 const { generateDigests } = require("./scripts/digest");
 

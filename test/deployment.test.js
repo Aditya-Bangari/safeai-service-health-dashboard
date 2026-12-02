@@ -26,14 +26,14 @@ function invokeRoute(app, routePath, request) {
   return { statusCode, body, contentType, headers };
 }
 
-test("Vercel entry exports the Express app without opening a listener", () => {
-  const entryPath = require.resolve("../src");
+test("src/app exports the Express app and serves services without opening a listener", () => {
+  const entryPath = require.resolve("../src/app");
   const originalListen = http.Server.prototype.listen;
   let app;
   http.Server.prototype.listen = () => { throw new Error("The Vercel entry must not listen."); };
   try {
     delete require.cache[entryPath];
-    app = require("../src");
+    app = require("../src/app");
   } finally {
     http.Server.prototype.listen = originalListen;
   }
@@ -41,6 +41,10 @@ test("Vercel entry exports the Express app without opening a listener", () => {
   assert.equal(typeof app, "function");
   assert.equal(app.enabled("x-powered-by"), false);
   assert.equal(app.locals.cleanedData.rows.length, 240);
+
+  const services = invokeRoute(app, "/api/services", {});
+  assert.equal(services.statusCode, 200);
+  assert.equal(services.body.services.length, 8);
 
   const home = invokeRoute(app, "/", {});
   assert.equal(home.statusCode, 200);
@@ -59,11 +63,12 @@ test("Vercel entry exports the Express app without opening a listener", () => {
 
 test("Vercel config includes runtime data and sets a static-asset CSP", () => {
   const config = require("../vercel.json");
-  const includeFiles = config.functions["src/index.js"].includeFiles;
+  const includeFiles = config.functions["src/app.js"].includeFiles;
   assert.match(includeFiles, /data/);
   assert.match(includeFiles, /config/);
   assert.match(includeFiles, /public/);
   assert.match(config.headers[0].headers[0].value, /default-src 'self'/);
+  assert.doesNotMatch(config.headers[0].headers[0].value, /style-src/);
   assert.ok(fs.existsSync(path.join(__dirname, "..", "public", "index.html")));
 });
 

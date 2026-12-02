@@ -158,7 +158,7 @@ function renderFreshness() {
   $("#data-through").textContent = displayDate(range && range.to, { month: "short", day: "numeric", year: "numeric" });
   $("#page-subtitle").textContent = "What needs attention as of " + displayDate(range && range.to, { month: "short", day: "numeric", year: "numeric" }) + ".";
   $("#dataset-meta").textContent = servicesMeta.cleanedRows + " cleaned rows · " + servicesMeta.dataQualityCount + " data issues";
-  const serviceDays = payload.summary.reduce((sum, item) => sum + (item.days || 0), 0);
+  const serviceDays = ViewDashboardMetrics.countServiceDays(payload.summary, $("#service-filter").value);
   $("#requests-foot").textContent = serviceDays + " service-days in selected period";
   const selectHint = currentViewState && currentViewState.view === "table"
     ? "Select a row to inspect its daily trend."

@@ -4,8 +4,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { buildDigest } = require("../src/digest");
-const { buildDigestPreviewResult } = require("../src/app");
-const { buildUsageResponse } = require("../src/app");
+const { buildDigestPreviewResult, buildUsageResponse } = require("../src/createApp");
 const { generateDigests } = require("../scripts/digest");
 const { parseViewState } = require("../public/urlState");
 

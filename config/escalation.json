@@ -1,0 +1,90 @@
+[
+  {
+    "service": "auth-api",
+    "team": "Auth Platform",
+    "teamEmail": "auth-team@example.com",
+    "pagerDutyServiceId": "PAUTH01",
+    "escalation": [
+      { "level": 1, "role": "Primary on-call", "name": "Sample Engineer A", "email": "auth-oncall@example.com", "phone": "+1-555-0104", "escalateAfterMinutes": 15 },
+      { "level": 2, "role": "Secondary on-call", "name": "Sample Engineer B", "email": "auth-secondary@example.com", "phone": "+1-555-0105", "escalateAfterMinutes": 30 },
+      { "level": 3, "role": "Engineering manager", "name": "Sample Manager", "email": "auth-manager@example.com", "phone": "+1-555-0106" }
+    ]
+  },
+  {
+    "service": "payments-api",
+    "team": "Payments Platform",
+    "teamEmail": "payments-team@example.com",
+    "pagerDutyServiceId": "PPAY001",
+    "escalation": [
+      { "level": 1, "role": "Primary on-call", "name": "Sample Engineer A", "email": "payments-oncall@example.com", "phone": "+1-555-0107", "escalateAfterMinutes": 15 },
+      { "level": 2, "role": "Secondary on-call", "name": "Sample Engineer B", "email": "payments-secondary@example.com", "phone": "+1-555-0108", "escalateAfterMinutes": 30 },
+      { "level": 3, "role": "Engineering manager", "name": "Sample Manager", "email": "payments-manager@example.com", "phone": "+1-555-0109" }
+    ]
+  },
+  {
+    "service": "search",
+    "team": "Search Platform",
+    "teamEmail": "search-team@example.com",
+    "pagerDutyServiceId": "PSEARCH01",
+    "escalation": [
+      { "level": 1, "role": "Primary on-call", "name": "Sample Engineer A", "email": "search-oncall@example.com", "phone": "+1-555-0101", "escalateAfterMinutes": 15 },
+      { "level": 2, "role": "Secondary on-call", "name": "Sample Engineer B", "email": "search-secondary@example.com", "phone": "+1-555-0102", "escalateAfterMinutes": 30 },
+      { "level": 3, "role": "Engineering manager", "name": "Sample Manager", "email": "search-manager@example.com", "phone": "+1-555-0103" }
+    ]
+  },
+  {
+    "service": "notifications",
+    "team": "Messaging Platform",
+    "teamEmail": "notifications-team@example.com",
+    "pagerDutyServiceId": "PNOTIFY01",
+    "escalation": [
+      { "level": 1, "role": "Primary on-call", "name": "Sample Engineer A", "email": "notifications-oncall@example.com", "phone": "+1-555-0110", "escalateAfterMinutes": 15 },
+      { "level": 2, "role": "Secondary on-call", "name": "Sample Engineer B", "email": "notifications-secondary@example.com", "phone": "+1-555-0111", "escalateAfterMinutes": 30 },
+      { "level": 3, "role": "Engineering manager", "name": "Sample Manager", "email": "notifications-manager@example.com", "phone": "+1-555-0112" }
+    ]
+  },
+  {
+    "service": "reports",
+    "team": "Reporting Platform",
+    "teamEmail": "reports-team@example.com",
+    "pagerDutyServiceId": "PREPORTS01",
+    "escalation": [
+      { "level": 1, "role": "Primary on-call", "name": "Sample Engineer A", "email": "reports-oncall@example.com", "phone": "+1-555-0113", "escalateAfterMinutes": 15 },
+      { "level": 2, "role": "Secondary on-call", "name": "Sample Engineer B", "email": "reports-secondary@example.com", "phone": "+1-555-0114", "escalateAfterMinutes": 30 },
+      { "level": 3, "role": "Engineering manager", "name": "Sample Manager", "email": "reports-manager@example.com", "phone": "+1-555-0115" }
+    ]
+  },
+  {
+    "service": "media-resize",
+    "team": "Media Platform",
+    "teamEmail": "media-team@example.com",
+    "pagerDutyServiceId": "PMEDIA01",
+    "escalation": [
+      { "level": 1, "role": "Primary on-call", "name": "Sample Engineer A", "email": "media-oncall@example.com", "phone": "+1-555-0116", "escalateAfterMinutes": 15 },
+      { "level": 2, "role": "Secondary on-call", "name": "Sample Engineer B", "email": "media-secondary@example.com", "phone": "+1-555-0117", "escalateAfterMinutes": 30 },
+      { "level": 3, "role": "Engineering manager", "name": "Sample Manager", "email": "media-manager@example.com", "phone": "+1-555-0118" }
+    ]
+  },
+  {
+    "service": "web-gateway",
+    "team": "Edge Platform",
+    "teamEmail": "edge-team@example.com",
+    "pagerDutyServiceId": "PEDGE01",
+    "escalation": [
+      { "level": 1, "role": "Primary on-call", "name": "Sample Engineer A", "email": "edge-oncall@example.com", "phone": "+1-555-0119", "escalateAfterMinutes": 15 },
+      { "level": 2, "role": "Secondary on-call", "name": "Sample Engineer B", "email": "edge-secondary@example.com", "phone": "+1-555-0120", "escalateAfterMinutes": 30 },
+      { "level": 3, "role": "Engineering manager", "name": "Sample Manager", "email": "edge-manager@example.com", "phone": "+1-555-0121" }
+    ]
+  },
+  {
+    "service": "ledger",
+    "team": "Ledger Platform",
+    "teamEmail": "ledger-team@example.com",
+    "pagerDutyServiceId": "PLEDGER01",
+    "escalation": [
+      { "level": 1, "role": "Primary on-call", "name": "Sample Engineer A", "email": "ledger-oncall@example.com", "phone": "+1-555-0122", "escalateAfterMinutes": 15 },
+      { "level": 2, "role": "Secondary on-call", "name": "Sample Engineer B", "email": "ledger-secondary@example.com", "phone": "+1-555-0123", "escalateAfterMinutes": 30 },
+      { "level": 3, "role": "Engineering manager", "name": "Sample Manager", "email": "ledger-manager@example.com", "phone": "+1-555-0124" }
+    ]
+  }
+]

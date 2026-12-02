@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101214">
+    <title>Service health · Morning view</title>
+    <link rel="stylesheet" href="/vendor/fonts/lato/400.css">
+    <link rel="stylesheet" href="/vendor/fonts/lato/700.css">
+    <link rel="stylesheet" href="/vendor/fonts/barlow/300.css">
+    <link rel="stylesheet" href="/vendor/fonts/barlow/500.css">
+    <link rel="stylesheet" href="/vendor/fonts/barlow/600.css">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/vendor/chart.js" defer></script>
+    <script src="/urlState.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Service health dashboard home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Service Health</span>
+        </a>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light mode">
+            <span class="theme-icon" id="theme-icon" aria-hidden="true">◐</span>
+            <span id="theme-label">Light mode</span>
+          </button>
+          <div class="topbar-meta">Daily service review</div>
+        </div>
+      </header>
+      <main>
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">SERVICE HEALTH OVERVIEW</p>
+            <h1 id="page-title">Service health</h1>
+            <p class="page-subtitle" id="page-subtitle">What needs attention as of …</p>
+            <p class="current-date-range"><span>Viewing</span><strong id="current-date-range">Loading date range…</strong></p>
+          </div>
+          <div class="freshness" aria-live="polite" hidden>
+            <span class="freshness-label">DATA THROUGH</span>
+            <strong id="data-through">—</strong>
+            <span id="dataset-meta">Loading dataset…</span>
+          </div>
+        </section>
+        <section class="status-banner status-banner-loading" id="status-banner" aria-live="polite">
+          <span class="status-icon" aria-hidden="true">◷</span>
+          <div><strong>Checking service health</strong><p>Loading the latest usage data.</p></div>
+        </section>
+        <div class="staleness-warning" id="staleness-warning" role="status" hidden><span id="staleness-message"></span><button id="dismiss-staleness" type="button" aria-label="Dismiss stale-data notice">×</button></div>
+        <section class="filter-bar" aria-label="Dashboard filters">
+          <label class="filter-control filter-control--service"><span>Service</span><select id="service-filter" aria-label="Filter by service"><option value="all">All services</option></select></label>
+          <label class="filter-control"><span>From</span><input id="from-date" type="date" aria-label="Start date"></label>
+          <label class="filter-control"><span>To</span><input id="to-date" type="date" aria-label="End date"></label>
+          <button class="button button-primary" id="apply-filters" type="button">Apply filters</button>
+          <button class="button button-quiet" id="reset-filters" type="button">Reset</button>
+          <button class="button button-quiet" id="last-7-days" type="button">Last 7 days</button>
+          <button class="button button-quiet" id="last-14-days" type="button">Last 14 days</button>
+          <button class="button button-quiet" id="copy-link" type="button">🔗 Copy link</button>
+          <span id="copy-link-status" class="copy-link-status" aria-live="polite"></span>
+          <input id="copy-link-fallback" class="copy-link-fallback" type="text" readonly aria-label="Dashboard link to copy" hidden>
+          <div class="filter-section-tools"><nav class="section-links" aria-label="Dashboard sections"><span>Jump to:</span><a href="#trends">Trends</a><span aria-hidden="true">·</span><a href="#issues">Issues</a></nav></div>
+        </section>
+        <div class="link-notice" id="link-notice" role="status" hidden><span>Some link settings were invalid and were reset.</span><button id="dismiss-link-notice" type="button" aria-label="Dismiss">×</button></div>
+        <div class="error-state" id="error-state" role="alert" hidden>
+          <div><strong>Couldn't load dashboard data</strong><p id="error-message">Check the connection and try again.</p></div>
+          <button class="button button-primary" id="retry-load" type="button">Retry</button>
+        </div>
+        <section id="dashboard-content" aria-busy="true">
+          <section class="panel summary-panel" aria-labelledby="summary-heading">
+            <div class="panel-heading"><div><div class="panel-kicker"><p class="eyebrow">PERIOD SUMMARY</p></div><h2 id="summary-heading">Selected period summary</h2></div><div class="panel-actions"><button class="panel-drag-handle" type="button" draggable="true" title="Drag to reorder this section" aria-label="Drag Selected period summary to reorder; use arrow keys to move">⠿</button><button class="panel-collapse" type="button" aria-expanded="true" aria-controls="summary-panel-body" aria-label="Collapse Selected period summary" title="Collapse section"></button></div></div>
+            <div class="panel-body" id="summary-panel-body">
+            <div class="metric-grid" aria-label="Selected period summary">
+            <article class="metric-card"><div class="metric-label">TOTAL REQUESTS <span class="metric-icon icon-blue" aria-hidden="true">↗</span></div><div class="metric-value" id="total-requests">—</div><div class="metric-foot" id="requests-foot">Across selected services and dates</div></article>
+            <article class="metric-card"><div class="metric-label">WEIGHTED ERROR RATE <span class="metric-icon icon-amber" aria-hidden="true">!</span></div><div class="metric-value" id="overall-error-rate">—</div><div class="metric-foot">Total errors ÷ total requests</div></article>
+            <article class="metric-card"><div class="metric-label">USAGE COST <span class="metric-icon icon-green" aria-hidden="true">$</span></div><div class="metric-value" id="total-cost">—</div><div class="metric-foot" id="cost-foot">Valid cost values in selected period</div></article>
+            </div>
+            </div>
+          </section>
+          <section class="panel service-panel" aria-labelledby="service-heading">
+            <div class="panel-heading service-heading-row">
+              <div class="section-heading-copy"><div class="panel-kicker"><p class="eyebrow">AT A GLANCE</p></div><h2 id="service-heading">Service status</h2>
+                <div class="panel-subheading-row"><p class="panel-description" id="health-asof">Health status as of latest date, independent of filters. Select a row to inspect its daily trend.</p></div>
+              </div>
+              <div class="panel-actions"><button class="panel-drag-handle" type="button" draggable="true" title="Drag to reorder this section" aria-label="Drag Service status to reorder; use arrow keys to move">⠿</button><button class="panel-collapse" type="button" aria-expanded="true" aria-controls="service-panel-body" aria-label="Collapse Service status" title="Collapse section"></button></div>
+              <div class="service-heading-controls">
+                <div class="status-legend" aria-label="Health status legend"><span class="status-pill healthy"><span>●</span> Healthy</span><span class="status-pill degraded"><span>●</span> Degraded</span><span class="status-pill critical"><span>●</span> Critical</span></div>
+                <div class="service-view-toggle" role="group" aria-label="Service display">
+                  <button type="button" data-service-view="cards" aria-pressed="true">Cards</button>
+                  <button type="button" data-service-view="table" aria-pressed="false">Table</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel-body" id="service-panel-body">
+            <div class="service-card-grid" id="service-cards" aria-label="Service cards"></div>
+            <div class="empty-state" id="service-empty" hidden>No service data matches these filters.</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Status</th><th scope="col">Service / region</th><th scope="col" class="numeric" title="Request total covers the selected date range.">Requests</th><th scope="col" class="numeric">Error rate</th><th scope="col" class="numeric">p95 latency</th><th scope="col" class="numeric">Total cost</th><th scope="col" class="numeric" title="Valid cost divided by requests from days with valid cost, multiplied by 1,000.">Cost / 1k</th><th scope="col">Error trend</th></tr></thead>
+                <tbody id="service-rows"></tbody>
+              </table>
+            </div>
+            <div class="table-note">Cost per 1k uses only requests from days with valid cost. Missing service days remain gaps.</div>
+            </div>
+          </section>
+          <section class="panel trend-panel" id="trends" aria-labelledby="trend-heading">
+            <div class="panel-heading trend-heading-row">
+              <div class="section-heading-copy"><div class="panel-kicker"><p class="eyebrow">DAILY SIGNALS</p></div><h2 id="trend-heading">Usage trends</h2><div class="panel-subheading-row"><p class="panel-description" id="trend-context">All services · selected date range</p></div></div>
+              <div class="panel-actions"><button class="panel-drag-handle" type="button" draggable="true" title="Drag to reorder this section" aria-label="Drag Usage trends to reorder; use arrow keys to move">⠿</button><button class="panel-collapse" type="button" aria-expanded="true" aria-controls="trend-panel-body" aria-label="Collapse Usage trends" title="Collapse section"></button></div>
+              <div class="trend-heading-controls"><div class="chart-controls" role="group" aria-label="Choose trend metric">
+                <button class="chart-tab" type="button" data-metric="requests" aria-pressed="false">Requests</button>
+                <button class="chart-tab active" type="button" data-metric="errorRate" aria-pressed="true">Error rate</button>
+                <button class="chart-tab" type="button" data-metric="p95Ms" aria-pressed="false">p95 latency</button>
+                <button class="chart-tab" type="button" data-metric="costUsd" aria-pressed="false">Daily cost</button>
+              </div></div>
+            </div>
+            <div class="panel-body" id="trend-panel-body">
+            <div class="chart-caption" id="chart-caption">Daily request volume by service.</div>
+            <div class="chart-container"><canvas id="trend-chart" role="img" aria-label="Daily request trend chart"></canvas></div>
+            <div class="chart-footnote" id="chart-footnote">A missing point is a data gap, not zero usage.</div>
+            </div>
+          </section>
+          <section class="panel detail-panel" id="detail-panel" aria-labelledby="detail-heading" hidden>
+            <div class="panel-heading"><div><div class="panel-kicker"><p class="eyebrow">SERVICE DETAIL</p></div><h2 id="detail-heading">Selected service</h2><p class="panel-description" id="detail-description"></p></div><div class="panel-heading-actions"><button class="button button-quiet" id="clear-detail" type="button">Show all services</button></div><div class="panel-actions"><button class="panel-drag-handle" type="button" draggable="true" title="Drag to reorder this section" aria-label="Drag Service detail to reorder; use arrow keys to move">⠿</button><button class="panel-collapse" type="button" aria-expanded="true" aria-controls="detail-panel-body" aria-label="Collapse Service detail" title="Collapse section"></button></div></div>
+            <div class="panel-body" id="detail-panel-body">
+            <div class="detail-stats" id="detail-stats"></div>
+            <section class="incident-routing" id="incident-routing" aria-label="Incident routing simulated" hidden>
+              <div><p class="eyebrow">SAMPLE ROUTING DATA</p><h3>Incident routing (simulated)</h3><p id="routing-team"></p><p id="routing-summary"></p></div>
+              <ol id="routing-timeline" class="routing-timeline"></ol>
+              <p>Dedup key: <code id="routing-dedup-key"></code></p>
+              <details><summary>View PagerDuty event</summary><pre id="pagerduty-event-json"></pre></details>
+              <p class="routing-note">Sample contacts only. No pages or events are sent.</p>
+            </section>
+            </div>
+          </section>
+          <section class="panel issues-panel" id="issues" aria-labelledby="issues-heading">
+            <div class="panel-heading"><div><div class="panel-kicker"><p class="eyebrow">DATA QUALITY</p></div><h2 id="issues-heading">Issues to report <span class="count-badge" id="issue-count">0</span></h2><p class="panel-description">Source issues and the action needed to correct them upstream.</p></div><div class="panel-actions"><button class="panel-drag-handle" type="button" draggable="true" title="Drag to reorder this section" aria-label="Drag Issues to report to reorder; use arrow keys to move">⠿</button><button class="panel-collapse" type="button" aria-expanded="true" aria-controls="issues-panel-body" aria-label="Collapse Issues to report" title="Collapse section"></button></div></div>
+            <div class="panel-body" id="issues-panel-body">
+            <div id="issues-list" class="issues-list"></div>
+            <div class="empty-state" id="issues-empty" hidden>No data-quality issues found.</div>
+            </div>
+          </section>
+        </section>
+      </main>
+      <footer class="footer"><span>Service health dashboard</span><span>Daily p95 averages are directional, not a true period p95.</span></footer>
+    </div>
+  </body>
+</html>

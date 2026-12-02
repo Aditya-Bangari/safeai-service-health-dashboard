@@ -44,9 +44,12 @@ Thirty days can show daily movement and a few weekly patterns. It cannot establi
 
 ~~~text
 server.js                 startup, data loading, Express app, optional scheduler
+vercel.json               function file includes and static response headers
 src/
+  index.js                cleaned-data Express app exported for Vercel
   app.js                  API, preview route, request validation
   cleanData.js            one-time startup cleaning and data-quality report
+  dashboardUrl.js         digest link base URL selection
   digest.js               builds the daily digest
   digestScheduler.js      timezone-aware cron matching and scheduling
   metrics.js              summaries, trends, baselines, health and anomalies
@@ -119,6 +122,10 @@ These thresholds are starting points to tune per service:
 - `GET /api/usage?service=&from=&to=` returns summaries, the `trend` series, health, anomalies, routing information, and `dataQuality`. Trend points are included once.
 - `GET /digest/preview?team=Search%20Platform&date=2026-10-30` renders a team's digest. Both parameters are optional. Unknown, repeated, and invalid parameters return a plain-text 400 response.
 - `GET /vendor/chart.js` and `/vendor/fonts/...` serve local dependencies.
+
+## Deploy
+
+Run `vercel` for a preview deployment or `vercel --prod` for production. The hosted demo has no login. Access control is listed under [Next steps](#next-steps). The digest scheduler and outbox work locally only. Vercel Cron would replace the in-process scheduler if scheduled digests are needed there.
 
 ## Configuration
 

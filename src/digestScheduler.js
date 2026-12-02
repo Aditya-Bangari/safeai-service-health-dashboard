@@ -102,6 +102,10 @@ function formatScheduledRun(date, timeZone) {
   }).format(date);
 }
 
+function isDigestSchedulerEnabled(env = process.env) {
+  return !env.VERCEL && Boolean(env.DIGEST_SCHEDULE);
+}
+
 function startDigestScheduler({ cronExpression, timeZone, run, onError = (error) => console.error("Digest scheduler failed:", error.message), intervalMs = 15000 }) {
   const parsed = parseCronExpression(cronExpression);
   zonedParts(new Date(), timeZone); // Validate the time-zone identifier before scheduling.
@@ -122,4 +126,4 @@ function startDigestScheduler({ cronExpression, timeZone, run, onError = (error)
   return () => clearInterval(timer);
 }
 
-module.exports = { parseCronExpression, cronMatches, dateInTimeZone, nextCronRun, formatScheduledRun, startDigestScheduler };
+module.exports = { parseCronExpression, cronMatches, dateInTimeZone, nextCronRun, formatScheduledRun, isDigestSchedulerEnabled, startDigestScheduler };

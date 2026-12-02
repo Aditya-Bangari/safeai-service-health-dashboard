@@ -6,6 +6,7 @@ const { buildUsageResponse } = require("../src/app");
 const { validateEscalationConfig } = require("../src/routing");
 const { buildDigest } = require("../src/digest");
 const { dateInTimeZone } = require("../src/digestScheduler");
+const { resolveDashboardBaseUrl } = require("../src/dashboardUrl");
 
 const root = path.join(__dirname, "..");
 const sampleEscalationConfig = require("../config/escalation.json");
@@ -48,11 +49,14 @@ async function generateDigests({
   apiData,
   transporterFactory = (url) => nodemailer.createTransport(url)
 } = {}) {
+  if (process.env.VERCEL) {
+    throw new Error("Digest outbox generation is only available locally; use /digest/preview on Vercel.");
+  }
   const reportDate = date || dateInTimeZone(new Date(), timeZone);
   const resolvedApiData = apiData || readApplicationData(config);
   const expectedServices = resolvedApiData.summary.map((summary) => summary.service);
   const validatedConfig = validateEscalationConfig(config, expectedServices);
-  const baseUrl = process.env.DASHBOARD_BASE_URL || `http://127.0.0.1:${Number(process.env.PORT) || 3000}`;
+  const baseUrl = resolveDashboardBaseUrl();
   const outbox = outboxDirectory || path.join(root, "outbox");
   fs.mkdirSync(outbox, { recursive: true });
   const stateFile = path.join(outbox, ".last-sent.json");

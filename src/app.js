@@ -4,6 +4,7 @@ const { HEALTH_CONFIG, summarizeByService, buildTrend, buildHealthStatus, detect
 const sampleEscalationConfig = require("../config/escalation.json");
 const { validateEscalationConfig, routeFor, buildPagerDutyEvent, maskPhone, findServiceConfig } = require("./routing");
 const { buildDigest } = require("./digest");
+const { resolveDashboardBaseUrl } = require("./dashboardUrl");
 
 function isIsoDate(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
@@ -123,7 +124,7 @@ function buildDigestPreviewResult(query, cleanedData, escalationConfig, { now = 
   const apiResult = buildUsageResponse(cleanedData, {}, escalationConfig);
   if (apiResult.status !== 200) return { status: 400, contentType: "text/plain", body: "Could not build the digest preview." };
   const date = params.date || now.toISOString().slice(0, 10);
-  const baseUrl = dashboardBaseUrl || process.env.DASHBOARD_BASE_URL || `http://127.0.0.1:${Number(process.env.PORT) || 3000}`;
+  const baseUrl = dashboardBaseUrl || resolveDashboardBaseUrl();
   const digest = buildDigest(apiResult.body, { date, dashboardBaseUrl: baseUrl, team });
   return { status: 200, contentType: "text/html", body: digest.html };
 }
@@ -148,6 +149,9 @@ function createApp(cleanedData, config = sampleEscalationConfig) {
     const packageRoot = path.join(__dirname, "..", "node_modules", ...packageParts);
     app.use(`/vendor/fonts/${family}`, express.static(packageRoot, { fallthrough: false, index: false }));
   }
+  app.get("/", (_request, response) => {
+    response.sendFile(path.join(__dirname, "..", "public", "index.html"));
+  });
   app.use(express.static(path.join(__dirname, "..", "public")));
   app.get("/api/services", (_request, response) => {
     response.json({
